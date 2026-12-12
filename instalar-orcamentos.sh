@@ -21,6 +21,10 @@ echo "==> Instalando pacotes do sistema"
 apt-get update -y
 apt-get install -y curl git nginx certbot python3-certbot-nginx ca-certificates openssl
 command -v docker >/dev/null || curl -fsSL https://get.docker.com | sh
+if ! docker compose version >/dev/null 2>&1; then
+  echo "==> Instalando o docker compose"
+  apt-get install -y docker-compose-v2 || apt-get install -y docker-compose-plugin
+fi
 
 echo "==> Baixando/atualizando o sistema"
 if [ -d "$PASTA/.git" ]; then
