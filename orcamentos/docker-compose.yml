@@ -24,9 +24,11 @@ services:
         condition: service_healthy
     environment:
       PORT: 8080
-      DB_URL: jdbc:postgresql://db:5432/orcamentos
-      DB_USER: orcamentos
-      DB_PASSWORD: ${DB_PASSWORD}
+      # Por padrão usa o banco desta VPS (serviço "db"). Para usar um banco externo (ex.: Neon),
+      # defina DB_URL, DB_USER e DB_PASSWORD_EXTERNO no .env.
+      DB_URL: ${DB_URL:-jdbc:postgresql://db:5432/orcamentos}
+      DB_USER: ${DB_USER:-orcamentos}
+      DB_PASSWORD: ${DB_PASSWORD_EXTERNO:-${DB_PASSWORD}}
       CODIGO_CONVITE: ${CODIGO_CONVITE:?defina CODIGO_CONVITE no arquivo .env}
       TZ: America/Sao_Paulo
       JAVA_TOOL_OPTIONS: ${JAVA_OPTS:--Xmx384m}
