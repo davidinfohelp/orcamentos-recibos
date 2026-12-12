@@ -66,7 +66,7 @@ server {
 }
 EOF
 ln -sf /etc/nginx/sites-available/orcamentos /etc/nginx/sites-enabled/orcamentos
-nginx -t && systemctl reload nginx
+nginx -t && (systemctl reload nginx 2>/dev/null || nginx -s reload)
 
 if ufw status 2>/dev/null | grep -q "Status: active"; then
   ufw allow 80/tcp && ufw allow 443/tcp
