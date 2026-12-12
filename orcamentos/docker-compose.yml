@@ -19,6 +19,7 @@ services:
   app:
     build: .
     restart: unless-stopped        # volta sozinho se cair ou se a VPS reiniciar
+    env_file: .env                 # outras configurações (ex.: SPRING_DATASOURCE_HIKARI_*)
     depends_on:
       db:
         condition: service_healthy
